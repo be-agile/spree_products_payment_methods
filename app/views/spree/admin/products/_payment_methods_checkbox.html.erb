@@ -1,0 +1,22 @@
+<div class="card mb-4">
+  <div class="card-header">
+    <h5 class="card-title">
+      <%= Spree.t(:payment_methods) %>
+    </h5>
+  </div>
+  <div class="card-body">
+    <div class="form-group">
+      <%= hidden_field_tag "product[payment_method_ids][]", "" %>
+
+      <% Spree::PaymentMethod.available.each do |payment_method| %>
+        <label>
+          <%= check_box_tag "product[payment_method_ids][]",
+                            payment_method.id,
+                            @product.payment_method_ids.include?(payment_method.id) %>
+          <%= payment_method.name %>
+        </label><br>
+      <% end %>
+    </div>
+  </div>
+</div>
+

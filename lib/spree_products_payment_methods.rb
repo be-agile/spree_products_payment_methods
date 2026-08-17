@@ -1,0 +1,5 @@
+require 'spree_core'
+require 'spree_admin'
+require 'spree_storefront'
+require 'spree_products_payment_methods/engine'
+require 'deface'
